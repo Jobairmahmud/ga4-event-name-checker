@@ -1,0 +1,56 @@
+:root {
+  --ink: #120a2b;
+  --ink-2: #4a4560;
+  --ink-3: #7a7590;
+  --line: rgba(18, 10, 43, 0.1);
+  --bg: #f7f6fb;
+  --surface: #ffffff;
+  --accent: #5b29ff;
+  --ok: #1f8a4c;
+  --warn: #a15c00;
+  --bad: #c0362c;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+main { max-width: 960px; margin: 0 auto; padding: 48px 24px 64px; }
+header p { color: var(--ink-2); max-width: 640px; margin: 8px 0 0; }
+h1 { font-size: 32px; font-weight: 600; line-height: 1.2; margin: 0; }
+h2 { font-size: 18px; font-weight: 600; margin: 0 0 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-top: 24px; overflow-x: auto; }
+label { display: block; font-size: 14px; color: var(--ink-2); margin: 0 0 4px; }
+textarea, input, select {
+  width: 100%; font: 14px/1.5 var(--mono); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: #fff;
+}
+textarea { min-height: 180px; resize: vertical; }
+textarea:focus, input:focus, select:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.row { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+button {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 16px;
+  font: 500 15px/1 system-ui, sans-serif; color: #fff; background: var(--ink);
+  border: 0; border-radius: 999px; padding: 12px 20px; cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+button:hover { background: #241a4a; }
+button.secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 500; color: var(--ink-3); }
+code, .mono { font-family: var(--mono); font-size: 13px; }
+.tag { font: 500 12px/1 system-ui, sans-serif; padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+.tag.ok { color: var(--ok); background: rgba(31, 138, 76, 0.1); }
+.tag.warn { color: var(--warn); background: rgba(161, 92, 0, 0.1); }
+.tag.bad { color: var(--bad); background: rgba(192, 54, 44, 0.1); }
+.summary { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 16px; }
+.summary div { font-size: 14px; color: var(--ink-2); }
+.summary strong { display: block; font-size: 24px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.out { font: 13px/1.5 var(--mono); background: var(--bg); border-radius: 8px; padding: 12px; word-break: break-all; }
+footer { margin-top: 48px; font-size: 14px; color: var(--ink-3); }
+footer a, a { color: var(--accent); }
+.privacy { font-size: 13px; color: var(--ink-3); margin-top: 8px; }

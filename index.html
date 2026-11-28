@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GA4 Event Name Checker</title>
+  <meta name="description" content="Check GA4 event and parameter names against Google's limits and reserved names before they break your reports. Free, runs in your browser.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>GA4 Event Name Checker</h1>
+    <p>Paste the events you plan to send. The checker flags names GA4 will reject, truncate or split into two events, before they reach your reports.</p>
+  </header>
+
+  <section class="card">
+    <label for="input">One event per line: event name, then parameters. Or paste a JSON array</label>
+    <textarea id="input" spellcheck="false">purchase transaction_id value currency
+Purchase value
+AddToCart item_id
+session_start
+lead-form-submit form_id=contact_page
+generate_lead lead_source=website</textarea>
+    <button id="run">Check names</button>
+    <p class="privacy">Runs entirely in your browser. Nothing is sent anywhere.</p>
+  </section>
+
+  <section class="card" id="result" hidden>
+    <div class="summary" id="summary"></div>
+    <table>
+      <thead><tr><th>Name</th><th>Type</th><th>Status</th><th>What to fix</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+  <footer>
+    Built by <a href="https://jobairmahmud.com/">Jobair Mahmud</a>, GA4 and server-side tracking consultant.
+    <a href="https://github.com/Jobairmahmud/ga4-event-name-checker">Source on GitHub</a>
+  </footer>
+</main>
+<script src="checker.js"></script>
+<script>
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const status = (issues) => issues.some((i) => i.level === 'bad') ? '<span class="tag bad">Error</span>'
+    : issues.length ? '<span class="tag warn">Warning</span>' : '<span class="tag ok">OK</span>';
+  const fixes = (issues) => issues.map((i) => esc(i.msg)).join('<br>') || '&mdash;';
+
+  function run() {
+    let r;
+    try { r = GA4Checker.check(document.getElementById('input').value); }
+    catch (e) { alert('Could not read the input: ' + e.message); return; }
+    document.getElementById('summary').innerHTML =
+      `<div><strong>${r.summary.events}</strong>events</div>` +
+      `<div><strong>${r.summary.errors}</strong>errors</div>` +
+      `<div><strong>${r.summary.warnings}</strong>warnings</div>`;
+    document.getElementById('rows').innerHTML = r.rows.map((row) =>
+      `<tr><td><code>${esc(row.event)}</code></td><td>Event</td><td>${status(row.issues)}</td><td>${fixes(row.issues)}</td></tr>` +
+      row.params.map((p) =>
+        `<tr><td><code>&nbsp;&nbsp;${esc(p.name)}</code></td><td>Parameter</td><td>${status(p.issues)}</td><td>${fixes(p.issues)}</td></tr>`).join('')
+    ).join('');
+    document.getElementById('result').hidden = false;
+  }
+  document.getElementById('run').addEventListener('click', run);
+  run();
+</script>
+</body>
+</html>
